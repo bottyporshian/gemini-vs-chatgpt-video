@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini vs ChatGPT - המבחן הגדול 2026</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0d1117; color: #e6edf3; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
+        .container { text-align: center; max-width: 800px; padding: 20px; }
+        h1 { font-size: 3rem; margin-bottom: 20px; background: linear-gradient(90deg, #4285F4, #DB4437, #F4B400, #0F9D58); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { font-size: 1.5rem; color: #8b949e; margin-bottom: 40px; min-height: 80px; transition: all 0.3s ease; }
+        .visual { font-size: 5rem; margin-bottom: 30px; animation: float 3s ease-in-out infinite; }
+        .cta-btn { display: none; padding: 15px 30px; font-size: 1.5rem; background: #238636; color: white; border: none; border-radius: 8px; cursor: pointer; text-decoration: none; margin-top: 20px; }
+        .cta-btn:hover { background: #2ea043; }
+        audio { width: 100%; max-width: 500px; margin-top: 20px; }
+        
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+        .highlight { color: #58a6ff; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="visual" id="visual-icon">🤖 vs 💎</div>
+    <h1 id="main-title">Gemini vs ChatGPT: 2026</h1>
+    <div class="subtitle" id="caption-box">לחצו Play כדי להתחיל את ההשוואה...</div>
+    
+    <audio id="audio-player" controls>
+        <source src="audio.mp3" type="audio/mpeg">
+        הדפדפן שלך לא תומך באודיו.
+    </audio>
+
+    <a href="/" class="cta-btn" id="final-cta">התחילו ללמוד בחינם עכשיו &larr;</a>
+</div>
+
+<script>
+    const audio = document.getElementById('audio-player');
+    const captionBox = document.getElementById('caption-box');
+    const visualIcon = document.getElementById('visual-icon');
+    const ctaBtn = document.getElementById('final-cta');
+
+    const captions = [
+        { start: 0, text: "כולם מדברים על ChatGPT...", icon: "🤔" },
+        { start: 2, text: "אבל ב-2026 המשחק השתנה לגמרי.", icon: "🚀" },
+        { start: 6, text: "היום אנחנו בודקים: מי כותב קוד טוב יותר?", icon: "💻" },
+        { start: 10, text: "מי מבין עברית סלנג? ומי משתלם יותר?", icon: "🇮🇱" },
+        { start: 14, text: "התוצאות... הולכות להפתיע אתכם.", icon: "😲" },
+        { start: 18, text: "המבחן הראשון: הבנה אמיתית.", icon: "🧠" },
+        { start: 22, text: "'כתוב לי מייל מכירה באנגלית עסקית...'", icon: "📧" },
+        { start: 26, text: "ChatGPT מתרגם מילולית. רובוטי.", icon: "🤖" },
+        { start: 32, text: "ג'מיני מבין כוונה. משנה טון. מנצח.", icon: "💎" },
+        { start: 41, text: "המבחן השני: ראייה. גרף מסובך.", icon: "📊" },
+        { start: 47, text: "ג'מיני זיהה את האותיות הקטנות למטה.", icon: "🧐" },
+        { start: 51, text: "הוא הציל אותי מטעות קריטית.", icon: "✅" },
+        { start: 55, text: "המבחן השלישי: זרימת עבודה.", icon: "⚡" },
+        { start: 58, text: "עם ChatGPT: העתק-הדבק, לעבור חלונות...", icon: "⏳" },
+        { start: 61, text: "עם ג'מיני: קליק אחד ל-Docs ול-Gmail.", icon: "🔗" },
+        { start: 64, text: "זו מערכת הפעלה שלמה.", icon: "🛠️" },
+        { start: 68, text: "אז המנצח ב-2026? לעבודה רצינית - רק ג'מיני.", icon: "🏆" },
+        { start: 76, text: "רוצים להוציא ממנו את המקסימום?", icon: "🎓" }
+    ];
+
+    audio.ontimeupdate = function() {
+        const time = audio.currentTime;
+        
+        // Find current caption
+        for (let i = 0; i < captions.length; i++) {
+            if (time >= captions[i].start && (i === captions.length - 1 || time < captions[i+1].start)) {
+                captionBox.innerHTML = captions[i].text;
+                visualIcon.innerText = captions[i].icon;
+                break;
+            }
+        }
+
+        // Show CTA at the end
+        if (time > 78) {
+            ctaBtn.style.display = "inline-block";
+            audio.style.display = "none";
+            captionBox.innerHTML = "הצטרפו לאקדמיית ג'מיני בחינם!";
+        }
+    };
+</script>
+
+</body>
+</html>
